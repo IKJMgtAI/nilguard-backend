@@ -1,33 +1,22 @@
-const express = require('express');
-const cors = require('cors');
+const express = require("express");
 const app = express();
-const PORT = process.env.PORT || 3001;
+const cors = require("cors");
 
 app.use(cors());
 app.use(express.json());
 
-app.get('/', (req, res) => {
-  res.send('NILGuard Backend is Live!');
+// ✅ Use Railway's assigned port, fallback to 3001 for local testing
+const PORT = process.env.PORT || 3001;
+
+app.get("/", (req, res) => {
+  res.send("NILGuard backend is live.");
 });
 
-app.post('/analyze', (req, res) => {
-  const { contractText } = req.body;
-
-  if (!contractText) {
-    return res.status(400).json({ error: 'Contract text is required.' });
-  }
-
-  // Placeholder logic (replace with GPT/OpenAI logic later)
-  const fakeRiskScore = Math.floor(Math.random() * 100);
-  const redFlags = ["Termination clause missing", "No mention of compensation"];
-
-  res.json({
-    summary: `This is a basic summary of your contract.`,
-    riskScore: fakeRiskScore,
-    redFlags,
-  });
+// Placeholder for /analyze endpoint (add your OpenAI logic later)
+app.post("/analyze", async (req, res) => {
+  res.json({ message: "Contract analysis endpoint coming soon." });
 });
 
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`✅ Server is running on port ${PORT}`);
 });
